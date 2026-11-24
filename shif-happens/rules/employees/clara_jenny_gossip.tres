@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RuleNotAloneWith" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rules/types/rule_not_alone_with.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+text = "Clara and Jenny just gossip when alone together"
+who = "Clara"
+others = Array[String](["Jenny"])
+days = 127
+periods = 15

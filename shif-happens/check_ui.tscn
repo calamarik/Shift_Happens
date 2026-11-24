@@ -1,0 +1,145 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://check_ui.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/header.png" id="2_header"]
+[ext_resource type="Texture2D" path="res://assets/textures/panel.png" id="3_panel"]
+
+[node name="CheckUI" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="CheckButtonBg" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 579.0
+offset_top = 226.0
+offset_right = 691.0
+offset_bottom = 254.0
+mouse_filter = 2
+texture = ExtResource("2_header")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+self_modulate = Color(0.7255, 0.9647, 0.7922, 1)
+
+[node name="CheckButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 579.0
+offset_top = 226.0
+offset_right = 691.0
+offset_bottom = 254.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(0.6, 0.4, 0.75, 1)
+theme_override_colors/font_pressed_color = Color(0.6, 0.4, 0.75, 1)
+text = "Check week"
+flat = true
+
+[node name="ResultPanel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 720.0
+offset_bottom = 405.0
+
+[node name="Dim" type="ColorRect" parent="ResultPanel"]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 405.0
+color = Color(0.2, 0.15, 0.28, 0.45)
+
+[node name="Box" type="NinePatchRect" parent="ResultPanel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 62.0
+offset_right = 560.0
+offset_bottom = 342.0
+texture = ExtResource("3_panel")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+self_modulate = Color(1, 0.9569, 0.8784, 1)
+
+[node name="Title" type="Label" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 392.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
+text = "0 rules broken"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="List" type="RichTextLabel" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 36.0
+offset_right = 388.0
+offset_bottom = 94.0
+theme_override_colors/default_color = Color(0.3569, 0.2902, 0.4196, 1)
+scroll_active = true
+
+[node name="ReportBox" type="VBoxContainer" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 98.0
+offset_right = 388.0
+offset_bottom = 242.0
+theme_override_constants/separation = 0
+
+[node name="CloseBg" type="NinePatchRect" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 246.0
+offset_right = 315.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("2_header")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+self_modulate = Color(1, 0.6784, 0.6784, 1)
+
+[node name="CloseButton" type="Button" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 246.0
+offset_right = 315.0
+offset_bottom = 270.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+text = "Cancel"
+flat = true
+
+[node name="ValidateBg" type="NinePatchRect" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 246.0
+offset_right = 185.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("2_header")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+self_modulate = Color(0.7255, 0.9647, 0.7922, 1)
+
+[node name="ValidateButton" type="Button" parent="ResultPanel/Box"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 246.0
+offset_right = 185.0
+offset_bottom = 270.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.3569, 0.2902, 0.4196, 0.5)
+text = "Validate"
+flat = true

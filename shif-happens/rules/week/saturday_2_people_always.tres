@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RuleMinStaff" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rules/types/rule_min_staff.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+text = "Saturday needs 2 people at all times"
+min_people = 2
+days = 32
+periods = 11

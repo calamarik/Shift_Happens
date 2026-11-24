@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RuleUnavailable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rules/types/rule_unavailable.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+text = "Kids to look after: no late evenings"
+who = "Sarah"
+days = 127
+periods = 8

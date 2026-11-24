@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CampaignPlan" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaign_plan.gd" id="1_p"]
+
+[resource]
+script = ExtResource("1_p")
+week_count = 12

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Employee" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://employee.gd" id="1_e"]
+
+[resource]
+script = ExtResource("1_e")
+employee_name = "Nigel"
+species = "chick"
+color = Color(0.9922, 0.9412, 0.5412, 1)
+hire_week = 1
+leave_week = 0

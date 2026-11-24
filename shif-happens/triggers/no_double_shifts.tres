@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Trigger" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://trigger.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+title = "No more double shifts"
+stat = "double_days"
+at_least = 3
+within_weeks = 4
+effect = "no_double_shift"
+lasts_weeks = 8
+cooldown_weeks = 12
+story = "{who} has worked a lot of double shifts lately and is exhausted. The doctor says: no more double shifts for a while."

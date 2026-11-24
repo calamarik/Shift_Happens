@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Trigger" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://trigger.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+title = "Early bird"
+stat = "early_weeks"
+at_least = 3
+within_weeks = 5
+effect = "early_bird"
+lasts_weeks = 0
+cooldown_weeks = 0
+story = "{who} is always the first one in. Customers love the early bird: morning shifts now earn a bonus when {who} works them."

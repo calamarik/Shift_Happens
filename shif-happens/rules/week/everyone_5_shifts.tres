@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RuleShiftsPerWeek" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rules/types/rule_shifts_per_week.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+text = "Everyone works their 5 shifts"
+count = 0

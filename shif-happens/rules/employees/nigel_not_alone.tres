@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RuleNotAlone" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://rules/types/rule_not_alone.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+text = "Trainee: can't work alone"
+who = "Nigel"
+days = 127
+periods = 15

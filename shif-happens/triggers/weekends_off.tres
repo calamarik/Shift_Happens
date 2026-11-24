@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Trigger" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://trigger.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+title = "Wants weekends off"
+stat = "weekend_shifts"
+at_least = 6
+within_weeks = 4
+effect = "weekends_off"
+lasts_weeks = 6
+cooldown_weeks = 12
+story = "{who} has worked almost every weekend lately and misses their family. {who} can't work on Saturday or Sunday for a while."

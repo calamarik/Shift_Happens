@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Trigger" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://trigger.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+title = "Tired of closing alone"
+stat = "closing_alone_days"
+at_least = 4
+within_weeks = 3
+effect = "no_closing_alone"
+lasts_weeks = 8
+cooldown_weeks = 12
+story = "{who} has closed the shop alone too many nights in a row and is scared of the dark street. From now on, someone must be with {who} at closing time."

@@ -3,9 +3,11 @@ class_name ShiftCard
 extends Node2D
 ## A draggable 8h shift card representing one employee.
 ## Open shift_card.tscn to restyle every card at once (frame, portrait, label...).
+## Because this is a @tool script, changes to the exported values below show up live in the editor.
+##
 ## Two kinds exist:
 ##  - tray card (is_tray = true): the stack in the tray, shows how many shifts are left.
-#$Sprite##  - placed card: a copy spawned from a tray card, lives on the schedule.
+##  - placed card: a copy spawned from a tray card, lives on the schedule.
 
 const ANIMAL_DIR := "res://assets/animals/"
 const PORTRAIT_H := 18.0
