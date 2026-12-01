@@ -25,8 +25,8 @@ RULE TYPES
   RuleClosedDay      The shop is closed on the ticked days: nobody works, other rules skip those days.
   RuleShopHours      The shop is only open the ticked hour blocks on the ticked days. The planner greys those closed hours out
                      (striped) and refuses cards there; opening-hours / min-staff rules skip them.
-  Automatic closing: on a day where RuleOpenHours ("must be open") rules exist, the hours none of them asks for are
-                     closed too (striped, no cards). Days no such rule mentions stay fully open.
+  Automatic closing: as soon as one RuleOpenHours ("must be open") rule is active, every hour none of them asks for
+                     (other days included) is closed too: striped, no cards. With no such rule, everything is open.
   RuleMinWhenOpen    At least N people in the shop WHENEVER it is open (nobody alone, no forced opening).
   (Don't create a plain "Rule", it does nothing.)
 

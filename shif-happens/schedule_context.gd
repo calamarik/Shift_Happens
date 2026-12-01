@@ -46,7 +46,7 @@ func apply_closures(rules: Array[Rule]) -> void:
 ## Per day, the mask of hour blocks closed by the RuleShopHours rules in this list.
 static func closed_hours_of(rules: Array[Rule]) -> Array:
 	var out: Array = [0, 0, 0, 0, 0, 0, 0]
-	# Automatic: on a day where "must be open" rules exist, the hours none of them asks for are closed.
+	# Automatic: once a "must be open" rule exists, every hour none of them asks for is closed.
 	var asked: Array = [0, 0, 0, 0, 0, 0, 0]
 	var mentioned := 0
 	for r in rules:
@@ -55,8 +55,8 @@ static func closed_hours_of(rules: Array[Rule]) -> Array:
 				if ScheduleInfo.bit(r.days, d):
 					asked[d] |= r.periods
 					mentioned |= 1 << d
-	for d in 7:
-		if (mentioned >> d) & 1 == 1:
+	if mentioned != 0:   # as soon as one opening rule exists, everything not asked for is closed (whole days included)
+		for d in 7:
 			out[d] |= (~int(asked[d])) & ScheduleInfo.ALL_PERIODS
 	for r in rules:
 		if r is RuleShopHours:
