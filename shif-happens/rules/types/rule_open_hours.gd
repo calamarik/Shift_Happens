@@ -19,7 +19,7 @@ func check(ctx: ScheduleContext, out: Array[String]) -> void:
 		if not ScheduleInfo.bit(days, d) or ctx.is_closed(d):
 			continue
 		for p in ctx.present[d].size():
-			if ScheduleInfo.bit(periods, p) and ctx.present[d][p].is_empty():
+			if ScheduleInfo.bit(periods, p) and not ctx.is_closed_at(d, p) and ctx.present[d][p].is_empty():
 				out.append("On %s nobody is in the shop %s" % [ScheduleInfo.DAY_NAMES[d], ScheduleInfo.period_text(p)])
 				break
 
@@ -32,7 +32,7 @@ func bonus_slots(ctx: ScheduleContext) -> Vector2i:
 		if not ScheduleInfo.bit(days, d) or ctx.is_closed(d):
 			continue
 		for p in ctx.present[d].size():
-			if ScheduleInfo.bit(periods, p):
+			if ScheduleInfo.bit(periods, p) and not ctx.is_closed_at(d, p):
 				total += 1
 				if not ctx.present[d][p].is_empty():
 					done += 1

@@ -12,6 +12,7 @@ const ALERT := Color("d94f70")
 const SHOP_ACTIONS := [
 	{"id": "open_hours", "text": "must be open..."},
 	{"id": "closed_day", "text": "is closed on..."},
+	{"id": "shop_hours", "text": "is only open..."},
 	{"id": "min_open", "text": "needs at least N people whenever it's open"},
 	{"id": "min_staff", "text": "needs at least N people in the shop..."},
 	{"id": "min_workers", "text": "needs at least N different workers..."},
@@ -28,6 +29,7 @@ const PERSON_ACTIONS := [
 const PARAMS := {
 	"open_hours": {"days": "all", "hours": "all"},
 	"closed_day": {"days": "none"},
+	"shop_hours": {"days": "all", "hours": "all"},
 	"min_open": {"number": ["How many people at least?", 2, 1, 12]},
 	"min_staff": {"number": ["How many people at least?", 2, 1, 12], "days": "none", "hours": "none"},
 	"min_workers": {"number": ["How many workers at least?", 3, 1, 12], "days": "all"},
@@ -152,7 +154,7 @@ func open(employees: Dictionary, title := "New rule", preset_who := "", template
 				idx = i
 	if template != null and (template is RuleMinStaff or template is RuleMinWorkersPerDay \
 			or template is RuleShiftsPerWeek or template is RuleOneShiftPerDay or template is RuleOpenHours \
-			or template is RuleClosedDay or template is RuleMinWhenOpen):
+			or template is RuleClosedDay or template is RuleShopHours or template is RuleMinWhenOpen):
 		idx = 0
 	_subject.select(idx)
 	_on_subject(idx)
@@ -168,6 +170,8 @@ func _fill_from(rule: Rule) -> void:
 		id = "open_hours"
 	elif rule is RuleClosedDay:
 		id = "closed_day"
+	elif rule is RuleShopHours:
+		id = "shop_hours"
 	elif rule is RuleMinWhenOpen:
 		id = "min_open"
 	elif rule is RuleMinStaff:
@@ -345,6 +349,13 @@ func _make() -> Dictionary:
 			ro.days = days
 			ro.periods = hours
 			return {"rule": ro}
+		"shop_hours":
+			if days == 0 or hours == 0:
+				return {"error": "Tick at least one day and one hour block."}
+			var rs := RuleShopHours.new()
+			rs.days = days
+			rs.periods = hours
+			return {"rule": rs}
 		"closed_day":
 			if days == 0:
 				return {"error": "Tick at least one day."}

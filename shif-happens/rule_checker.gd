@@ -11,7 +11,7 @@ static func check(shifts: Array, roster: Array, shifts_per_week: int, rules: Arr
 	var warnings: Array[String] = []
 	var ctx := ScheduleContext.new(shifts, roster, shifts_per_week)
 	ctx.contracts = contracts
-	ctx.closed_days = ScheduleContext.closed_mask(rules)
+	ctx.apply_closures(rules)
 	for r in rules:
 		for n in r.names():
 			if n == "":
@@ -36,7 +36,7 @@ static func check(shifts: Array, roster: Array, shifts_per_week: int, rules: Arr
 static func statuses(shifts: Array, roster: Array, shifts_per_week: int, rules: Array[Rule], contracts: Dictionary = {}) -> Array:
 	var ctx := ScheduleContext.new(shifts, roster, shifts_per_week)
 	ctx.contracts = contracts
-	ctx.closed_days = ScheduleContext.closed_mask(rules)
+	ctx.apply_closures(rules)
 	var out: Array = []
 	for r in rules:
 		var msgs: Array[String] = []

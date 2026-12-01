@@ -23,6 +23,8 @@ RULE TYPES
   RuleOneShiftPerDay Nobody works two shifts in one day.
   RuleOpenHours      The shop must be open (someone present) on the ticked days / periods.
   RuleClosedDay      The shop is closed on the ticked days: nobody works, other rules skip those days.
+  RuleShopHours      The shop is only open the ticked hour blocks on the ticked days. The planner greys those closed hours out
+                     (striped) and refuses cards there; opening-hours / min-staff rules skip them.
   RuleMinWhenOpen    At least N people in the shop WHENEVER it is open (nobody alone, no forced opening).
   (Don't create a plain "Rule", it does nothing.)
 

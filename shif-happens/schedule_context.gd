@@ -11,6 +11,7 @@ var shifts_per_week: int     # default contract
 var contracts := {}          # employee name -> shifts per week in their contract
 var present: Array = []
 var closed_days := 0     # bit mask of the days the shop is closed (from RuleClosedDay rules)
+var closed_hours: Array = [0, 0, 0, 0, 0, 0, 0]   # per day: bit mask of the hour blocks the shop is closed (RuleShopHours)
 
 
 func _init(p_shifts: Array, p_roster: Array, p_shifts_per_week: int) -> void:
@@ -29,6 +30,28 @@ func _init(p_shifts: Array, p_roster: Array, p_shifts_per_week: int) -> void:
 
 func is_closed(day: int) -> bool:
 	return (closed_days >> day) & 1 == 1
+
+
+## Is this hour block closed (closed day, or outside the opening hours)?
+func is_closed_at(day: int, period: int) -> bool:
+	return is_closed(day) or (int(closed_hours[day]) >> period) & 1 == 1
+
+
+## Fills closed_days and closed_hours from the rules.
+func apply_closures(rules: Array[Rule]) -> void:
+	closed_days = closed_mask(rules)
+	closed_hours = closed_hours_of(rules)
+
+
+## Per day, the mask of hour blocks closed by the RuleShopHours rules in this list.
+static func closed_hours_of(rules: Array[Rule]) -> Array:
+	var out: Array = [0, 0, 0, 0, 0, 0, 0]
+	for r in rules:
+		if r is RuleShopHours:
+			for d in 7:
+				if ScheduleInfo.bit(r.days, d):
+					out[d] |= (~r.periods) & ScheduleInfo.ALL_PERIODS
+	return out
 
 
 ## The days closed by the RuleClosedDay rules in this list.

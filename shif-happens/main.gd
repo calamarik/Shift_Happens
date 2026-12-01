@@ -57,6 +57,8 @@ var event_ui: EventUI = null        # "what happened" window at the start of a w
 var check_ui: CheckUI = null        # "Check week" button + results popup
 var tray: Array[ShiftCard] = []     # one stack per employee
 var cards: Array[ShiftCard] = []    # all spawned shift cards (placed or being dragged)
+var closed_days := 0                                   # days the shop is closed this week (bit mask)
+var closed_hours: Array = [0, 0, 0, 0, 0, 0, 0]       # per day: hour blocks closed (bit mask)
 var dragged: ShiftCard = null
 var drag_offset := Vector2.ZERO
 var hover := Vector3i(-1, -1, -1)   # (day, first period, lane); x == -1 -> not over the grid; z == -1 -> column full
@@ -154,6 +156,9 @@ func _apply_roster() -> void:
 
 
 func _refresh_hud() -> void:
+	closed_days = ScheduleContext.closed_mask(state.active_rules)
+	closed_hours = ScheduleContext.closed_hours_of(state.active_rules)
+	overlay.queue_redraw()
 	week_hud.show_week(state.week, "Money %d$" % money, state.active_rules, state.new_rules, state.has_next())
 	_refresh_status()
 
@@ -297,12 +302,44 @@ func _read_layout() -> void:
 	card_size = Vector2(lane_w - pad.x * 2.0, row_h * 2.0 - pad.y * 2.0)
 
 
+# ---------------------------------------------------------------- closed hours
+func _period_closed(day: int, period: int) -> bool:
+	return (closed_days >> day) & 1 == 1 or (int(closed_hours[day]) >> period) & 1 == 1
+
+
+## A shift starting at `row` covers hour blocks row and row + 1: both must be open.
+func _shift_closed(day: int, row: int) -> bool:
+	return _period_closed(day, row) or _period_closed(day, row + 1)
+
+
+## Grey block with diagonal stripes.
+func _draw_closed(o: Node2D, r: Rect2) -> void:
+	o.draw_rect(r, Color(0.35, 0.3, 0.42, 0.55))
+	var step := 6.0
+	var h := r.size.y
+	var k := 0.0
+	while k < r.size.x + h:
+		var ax := r.position.x + k          # line from (ax, top) down-left to (ax - h, bottom)
+		var t0 := clampf((ax - r.end.x) / h, 0.0, 1.0)
+		var t1 := clampf((ax - r.position.x) / h, 0.0, 1.0)
+		if t1 > t0:
+			o.draw_line(Vector2(ax - t0 * h, r.position.y + t0 * h), Vector2(ax - t1 * h, r.position.y + t1 * h), Color(0.15, 0.1, 0.22, 0.55), 1.0)
+		k += step
+	o.draw_rect(r, Color(0.15, 0.1, 0.22, 0.6), false, 1.0)
+
+
 # ---------------------------------------------------------------- drawing
 func _draw_overlay() -> void:
 	var o := overlay
 	var th := ThemeDB.get_project_theme()
 	var font: Font = th.default_font if th != null and th.default_font != null else ThemeDB.fallback_font
 	var font_size: int = th.default_font_size if th != null and th.default_font_size > 0 else 16
+
+	# hours when the shop is closed (closed day / outside opening hours)
+	for d in COLS:
+		for p in ROWS:
+			if _period_closed(d, p):
+				_draw_closed(o, Rect2(origin.x + d * col_pitch, origin.y + p * row_h, col_w, row_h))
 
 	# dotted lane separators inside every day (1px, pixel-aligned)
 	var bottom := origin.y + ROWS * row_h - 3.0
@@ -363,6 +400,8 @@ func _try_swap(card: ShiftCard) -> bool:
 	var row := clampi(roundi((card.position.y - origin.y - pad.y) / row_h), 0, ROWS - 2)
 	var x_in_col := clampf(local.x - day * col_pitch, 0.0, col_w - 0.01)
 	var lane := clampi(int(x_in_col / lane_w), 0, max_lanes - 1)
+	if _shift_closed(day, row):
+		return false
 	var victim: ShiftCard = null
 	for c in cards:
 		if c != card and c.slot.x == day and c.lane == lane and c.slot.y < row + 2 and row < c.slot.y + 2:
@@ -402,8 +441,8 @@ func _resolve(card: ShiftCard) -> Vector3i:
 	# Nearest day column (a card dropped in the gap between two days goes to the closer one).
 	var day := clampi(roundi((local.x - col_w * 0.5) / col_pitch), 0, COLS - 1)
 	var row := clampi(roundi((card.position.y - origin.y - pad.y) / row_h), 0, ROWS - 2)
-	if _self_overlap(card, day, row):
-		return Vector3i(day, row, -1)   # one person can't be in two places at once
+	if _shift_closed(day, row) or _self_overlap(card, day, row):
+		return Vector3i(day, row, -1)   # shop closed then / one person can't be in two places at once
 	# Preferred lane = the one under the card; if taken, nearest free lane.
 	var x_in_col := clampf(local.x - day * col_pitch, 0.0, col_w - 0.01)
 	var wanted := clampi(int(x_in_col / lane_w), 0, max_lanes - 1)
