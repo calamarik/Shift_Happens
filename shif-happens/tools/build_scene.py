@@ -13,29 +13,29 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---- layout at the 640x360 base resolution --------------------------------
-SCREEN = (720, 405)
+SCREEN = (960, 540)
 COLS, ROWS = 7, 4
-COL_W, ROW_H = 84, 40          # one day column / one 4h period
-COL_GAP = 6                    # empty space between two day columns
+COL_W, ROW_H = 112, 52          # one day column / one 4h period
+COL_GAP = 8                    # empty space between two day columns
 COL_PITCH = COL_W + COL_GAP    # distance from one column to the next
 GRID_W = COLS * COL_W + (COLS - 1) * COL_GAP        # 624
 GRID_H = ROWS * ROW_H                               # 160
 LANES = 4
 LANE_W = COL_W // LANES        # 21
 PAD = (2, 2)
-CARD = (LANE_W - 2 * PAD[0], ROW_H * 2 - 2 * PAD[1])   # 17 x 76
+CARD = (LANE_W - 2 * PAD[0], ROW_H * 2 - 2 * PAD[1])   # 24 x 100
 PANEL_PAD = 8                  # margin between the board frame and what is inside it
 HOUR_W = 22                    # room for the hour labels left of the grid
 HEADER_H = 20                  # room for the day headers above the grid
 BOARD_PANEL_W = PANEL_PAD + HOUR_W + GRID_W + PANEL_PAD            # 662
 BOARD_PANEL_H = HEADER_H + PANEL_PAD + GRID_H + PANEL_PAD + 2      # 198
 GRID = ((SCREEN[0] - BOARD_PANEL_W) // 2 + PANEL_PAD + HOUR_W, 14 + PANEL_PAD + HEADER_H)   # (59, 42)
-TRAY = (GRID[0] - HOUR_W - PANEL_PAD + 8, 252)   # tray frame lines up with the board frame, cards start 8px inside it
-TRAY_STEP = 24
+TRAY = (GRID[0] - HOUR_W - PANEL_PAD + 8, 300)   # tray frame lines up with the board frame, cards start 8px inside it
+TRAY_STEP = 30
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAY_COLORS = ["ffadad", "ffd6a5", "fdf08a", "caffbf", "9bf6ff", "a0c4ff", "bdb2ff"]
-EMPLOYEES = [("Sarah", "bunny", "ffb5d0"), ("Jenny", "cat", "c8b6ff"), ("David", "owl", "ffd6a5"),
+EMPLOYEES = [("Sarah", "bunny", "ffb5d0"), ("Jenny", "cat", "c8b6ff"), ("David", "bear", "ffd6a5"),
              ("Nigel", "chick", "fdf08a"), ("Marc", "fox", "ffb38a"), ("Clara", "frog", "b9f6ca")]
 HOURS = [6, 10, 14, 18, 22]
 TEXT = "5b4a6b"
@@ -150,7 +150,7 @@ def build_card():
         s += '[ext_resource type="%s" path="%s" id="%s"]\n' % (t, p, i)
     s += '\n[node name="ShiftCard" type="Node2D"]\nscript = ExtResource("1_script")\n\n'
     s += patch("Frame", ".", "2_frame", 0, 0, CARD[0], CARD[1], 3)
-    s += '[node name="Portrait" type="ColorRect" parent="."]\n' + ctrl(1, 1, CARD[0] - 2, 18)
+    s += '[node name="Portrait" type="ColorRect" parent="."]\n' + ctrl(1, 1, CARD[0] - 2, 24)
     s += "color = Color(1, 1, 1, 1)\n\n"
     s += '[node name="Sprite" type="Sprite2D" parent="."]\ncentered = false\nposition = Vector2(1, 2)\n\n'
     s += label("NameLabel", ".", 0, 0, 40, 16, "Name")

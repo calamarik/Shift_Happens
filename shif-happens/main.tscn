@@ -15,22 +15,22 @@ script = ExtResource("1_main")
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 720
-offset_bottom = 405
+offset_right = 960
+offset_bottom = 540
 mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 1
 
 [node name="Board" type="Node2D" parent="."]
-position = Vector2(59, 42)
+position = Vector2(75, 42)
 
 [node name="BoardPanel" type="NinePatchRect" parent="Board"]
 layout_mode = 0
 offset_left = -30
 offset_top = -28
-offset_right = 632
-offset_bottom = 170
+offset_right = 840
+offset_bottom = 218
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -45,8 +45,8 @@ self_modulate = Color(0.8510, 0.7882, 0.9608, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 84
-offset_bottom = 40
+offset_right = 112
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -57,9 +57,9 @@ patch_margin_bottom = 3
 [node name="Cell_0_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
 offset_left = 0
-offset_top = 40
-offset_right = 84
-offset_bottom = 80
+offset_top = 52
+offset_right = 112
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -70,9 +70,9 @@ patch_margin_bottom = 3
 [node name="Cell_0_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
 offset_left = 0
-offset_top = 80
-offset_right = 84
-offset_bottom = 120
+offset_top = 104
+offset_right = 112
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -83,9 +83,9 @@ patch_margin_bottom = 3
 [node name="Cell_0_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
 offset_left = 0
-offset_top = 120
-offset_right = 84
-offset_bottom = 160
+offset_top = 156
+offset_right = 112
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -95,10 +95,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_1_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 90
+offset_left = 120
 offset_top = 0
-offset_right = 174
-offset_bottom = 40
+offset_right = 232
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -108,10 +108,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_1_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 90
-offset_top = 40
-offset_right = 174
-offset_bottom = 80
+offset_left = 120
+offset_top = 52
+offset_right = 232
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -121,10 +121,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_1_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 90
-offset_top = 80
-offset_right = 174
-offset_bottom = 120
+offset_left = 120
+offset_top = 104
+offset_right = 232
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -134,10 +134,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_1_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 90
-offset_top = 120
-offset_right = 174
-offset_bottom = 160
+offset_left = 120
+offset_top = 156
+offset_right = 232
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -147,10 +147,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_2_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 180
+offset_left = 240
 offset_top = 0
-offset_right = 264
-offset_bottom = 40
+offset_right = 352
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -160,10 +160,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_2_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 180
-offset_top = 40
-offset_right = 264
-offset_bottom = 80
+offset_left = 240
+offset_top = 52
+offset_right = 352
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -173,10 +173,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_2_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 180
-offset_top = 80
-offset_right = 264
-offset_bottom = 120
+offset_left = 240
+offset_top = 104
+offset_right = 352
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -186,10 +186,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_2_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 180
-offset_top = 120
-offset_right = 264
-offset_bottom = 160
+offset_left = 240
+offset_top = 156
+offset_right = 352
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -199,10 +199,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_3_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 270
+offset_left = 360
 offset_top = 0
-offset_right = 354
-offset_bottom = 40
+offset_right = 472
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -212,10 +212,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_3_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 270
-offset_top = 40
-offset_right = 354
-offset_bottom = 80
+offset_left = 360
+offset_top = 52
+offset_right = 472
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -225,10 +225,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_3_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 270
-offset_top = 80
-offset_right = 354
-offset_bottom = 120
+offset_left = 360
+offset_top = 104
+offset_right = 472
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -238,10 +238,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_3_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 270
-offset_top = 120
-offset_right = 354
-offset_bottom = 160
+offset_left = 360
+offset_top = 156
+offset_right = 472
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -251,10 +251,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_4_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 360
+offset_left = 480
 offset_top = 0
-offset_right = 444
-offset_bottom = 40
+offset_right = 592
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -264,10 +264,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_4_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 360
-offset_top = 40
-offset_right = 444
-offset_bottom = 80
+offset_left = 480
+offset_top = 52
+offset_right = 592
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -277,10 +277,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_4_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 360
-offset_top = 80
-offset_right = 444
-offset_bottom = 120
+offset_left = 480
+offset_top = 104
+offset_right = 592
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -290,10 +290,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_4_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 360
-offset_top = 120
-offset_right = 444
-offset_bottom = 160
+offset_left = 480
+offset_top = 156
+offset_right = 592
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -303,10 +303,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_5_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 450
+offset_left = 600
 offset_top = 0
-offset_right = 534
-offset_bottom = 40
+offset_right = 712
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -316,10 +316,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_5_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 450
-offset_top = 40
-offset_right = 534
-offset_bottom = 80
+offset_left = 600
+offset_top = 52
+offset_right = 712
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -329,10 +329,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_5_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 450
-offset_top = 80
-offset_right = 534
-offset_bottom = 120
+offset_left = 600
+offset_top = 104
+offset_right = 712
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -342,10 +342,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_5_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 450
-offset_top = 120
-offset_right = 534
-offset_bottom = 160
+offset_left = 600
+offset_top = 156
+offset_right = 712
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -355,10 +355,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_6_0" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 540
+offset_left = 720
 offset_top = 0
-offset_right = 624
-offset_bottom = 40
+offset_right = 832
+offset_bottom = 52
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -368,10 +368,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_6_1" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 540
-offset_top = 40
-offset_right = 624
-offset_bottom = 80
+offset_left = 720
+offset_top = 52
+offset_right = 832
+offset_bottom = 104
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -381,10 +381,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_6_2" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 540
-offset_top = 80
-offset_right = 624
-offset_bottom = 120
+offset_left = 720
+offset_top = 104
+offset_right = 832
+offset_bottom = 156
 mouse_filter = 2
 texture = ExtResource("3_cella")
 patch_margin_left = 3
@@ -394,10 +394,10 @@ patch_margin_bottom = 3
 
 [node name="Cell_6_3" type="NinePatchRect" parent="Board/Cells"]
 layout_mode = 0
-offset_left = 540
-offset_top = 120
-offset_right = 624
-offset_bottom = 160
+offset_left = 720
+offset_top = 156
+offset_right = 832
+offset_bottom = 208
 mouse_filter = 2
 texture = ExtResource("4_cellb")
 patch_margin_left = 3
@@ -411,7 +411,7 @@ patch_margin_bottom = 3
 layout_mode = 0
 offset_left = 2
 offset_top = -20
-offset_right = 82
+offset_right = 110
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -425,7 +425,7 @@ self_modulate = Color(1.0000, 0.6784, 0.6784, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -435,9 +435,9 @@ vertical_alignment = 1
 
 [node name="Header_Tue" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 92
+offset_left = 122
 offset_top = -20
-offset_right = 172
+offset_right = 230
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -451,7 +451,7 @@ self_modulate = Color(1.0000, 0.8392, 0.6471, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -461,9 +461,9 @@ vertical_alignment = 1
 
 [node name="Header_Wed" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 182
+offset_left = 242
 offset_top = -20
-offset_right = 262
+offset_right = 350
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -477,7 +477,7 @@ self_modulate = Color(0.9922, 0.9412, 0.5412, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -487,9 +487,9 @@ vertical_alignment = 1
 
 [node name="Header_Thu" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 272
+offset_left = 362
 offset_top = -20
-offset_right = 352
+offset_right = 470
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -503,7 +503,7 @@ self_modulate = Color(0.7922, 1.0000, 0.7490, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -513,9 +513,9 @@ vertical_alignment = 1
 
 [node name="Header_Fri" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 362
+offset_left = 482
 offset_top = -20
-offset_right = 442
+offset_right = 590
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -529,7 +529,7 @@ self_modulate = Color(0.6078, 0.9647, 1.0000, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -539,9 +539,9 @@ vertical_alignment = 1
 
 [node name="Header_Sat" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 452
+offset_left = 602
 offset_top = -20
-offset_right = 532
+offset_right = 710
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -555,7 +555,7 @@ self_modulate = Color(0.6275, 0.7686, 1.0000, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -565,9 +565,9 @@ vertical_alignment = 1
 
 [node name="Header_Sun" type="NinePatchRect" parent="Board/DayHeaders"]
 layout_mode = 0
-offset_left = 542
+offset_left = 722
 offset_top = -20
-offset_right = 622
+offset_right = 830
 offset_bottom = -2
 mouse_filter = 2
 texture = ExtResource("5_header")
@@ -581,7 +581,7 @@ self_modulate = Color(0.7412, 0.6980, 1.0000, 1)
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 80
+offset_right = 108
 offset_bottom = 18
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -620,9 +620,9 @@ vertical_alignment = 1
 [node name="Hour_10" type="NinePatchRect" parent="Board/HourLabels"]
 layout_mode = 0
 offset_left = -22
-offset_top = 31
+offset_top = 43
 offset_right = -1
-offset_bottom = 49
+offset_bottom = 61
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -646,9 +646,9 @@ vertical_alignment = 1
 [node name="Hour_14" type="NinePatchRect" parent="Board/HourLabels"]
 layout_mode = 0
 offset_left = -22
-offset_top = 71
+offset_top = 95
 offset_right = -1
-offset_bottom = 89
+offset_bottom = 113
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -672,9 +672,9 @@ vertical_alignment = 1
 [node name="Hour_18" type="NinePatchRect" parent="Board/HourLabels"]
 layout_mode = 0
 offset_left = -22
-offset_top = 111
+offset_top = 147
 offset_right = -1
-offset_bottom = 129
+offset_bottom = 165
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -698,9 +698,9 @@ vertical_alignment = 1
 [node name="Hour_22" type="NinePatchRect" parent="Board/HourLabels"]
 layout_mode = 0
 offset_left = -22
-offset_top = 151
+offset_top = 199
 offset_right = -1
-offset_bottom = 169
+offset_bottom = 217
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -724,14 +724,14 @@ vertical_alignment = 1
 [node name="Overlay" type="Node2D" parent="."]
 
 [node name="Tray" type="Node2D" parent="."]
-position = Vector2(37, 252)
+position = Vector2(53, 300)
 
 [node name="TrayPanel" type="NinePatchRect" parent="Tray"]
 layout_mode = 0
 offset_left = -8
 offset_top = -26
-offset_right = 145
-offset_bottom = 84
+offset_right = 182
+offset_bottom = 108
 mouse_filter = 2
 texture = ExtResource("6_panel")
 patch_margin_left = 4
@@ -754,9 +754,9 @@ vertical_alignment = 1
 
 [node name="Help" type="Label" parent="Tray"]
 layout_mode = 0
-offset_left = 159
+offset_left = 196
 offset_top = 0
-offset_right = 489
+offset_right = 526
 offset_bottom = 64
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.3569, 0.2902, 0.4196, 1)
@@ -770,52 +770,52 @@ position = Vector2(0, 0)
 employee_name = "Sarah"
 species = "bunny"
 color = Color(1.0000, 0.7098, 0.8157, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 
 [node name="Tray_Jenny" parent="Tray" instance=ExtResource("7_card")]
-position = Vector2(24, 0)
+position = Vector2(30, 0)
 employee_name = "Jenny"
 species = "cat"
 color = Color(0.7843, 0.7137, 1.0000, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 
 [node name="Tray_David" parent="Tray" instance=ExtResource("7_card")]
-position = Vector2(48, 0)
+position = Vector2(60, 0)
 employee_name = "David"
-species = "owl"
+species = "bear"
 color = Color(1.0000, 0.8392, 0.6471, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 
 [node name="Tray_Nigel" parent="Tray" instance=ExtResource("7_card")]
-position = Vector2(72, 0)
+position = Vector2(90, 0)
 employee_name = "Nigel"
 species = "chick"
 color = Color(0.9922, 0.9412, 0.5412, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 
 [node name="Tray_Marc" parent="Tray" instance=ExtResource("7_card")]
-position = Vector2(96, 0)
+position = Vector2(120, 0)
 employee_name = "Marc"
 species = "fox"
 color = Color(1.0000, 0.7020, 0.5412, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 
 [node name="Tray_Clara" parent="Tray" instance=ExtResource("7_card")]
-position = Vector2(120, 0)
+position = Vector2(150, 0)
 employee_name = "Clara"
 species = "frog"
 color = Color(0.7255, 0.9647, 0.7922, 1)
-card_size = Vector2(17, 76)
+card_size = Vector2(24, 100)
 is_tray = true
 remaining = 5
 

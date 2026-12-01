@@ -28,7 +28,7 @@ var _saving_campaign := false
 
 
 func _ready() -> void:
-	# The game runs at 720x405; the planner wants a normal, bigger window.
+	# The game runs at 960x540; the planner wants a normal, bigger window.
 	var win := get_window()
 	win.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	win.size = Vector2i(1280, 720)

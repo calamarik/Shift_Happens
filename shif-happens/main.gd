@@ -11,7 +11,7 @@ extends Node2D
 ##   Morning (periods 0-1) 06-14h, Afternoon (1-2) 10-18h, Evening (2-3) 14-22h.
 ## Each day column has `max_lanes` lanes; shifts that overlap in time can't share a lane.
 ##
-## Game resolution is 720x405 (shown at 2x). Pixels are chunky on purpose.
+## Game resolution is 960x540 (shown at 2x). Pixels are chunky on purpose.
 
 const SHIFT_CARD := preload("res://shift_card.tscn")
 const CHECK_UI := preload("res://check_ui.tscn")
@@ -19,7 +19,7 @@ const WEEK_HUD := preload("res://week_hud.tscn")
 const EVENT_UI := preload("res://event_ui.tscn")
 const DEFAULT_PLAN := "res://plan/campaign_plan.tres"
 const EMPLOYEES_DIR := "res://employees"
-const TRAY_STEP := 24.0   # distance between two tray cards
+const TRAY_STEP := 30.0   # distance between two tray cards
 const COLS := 7
 const ROWS := 4
 const SHIFT_NAMES := ["Morning", "Afternoon", "Evening"]
@@ -41,7 +41,7 @@ var col_w := 84.0       # width of one day column
 var col_pitch := 90.0   # distance from one day column to the next (width + gap)
 var row_h := 40.0
 var lane_w := 21.0
-var card_size := Vector2(17, 76)
+var card_size := Vector2(24, 100)
 
 var state: CampaignState = null     # current week, team and active rules
 var employees: Array[Employee] = []

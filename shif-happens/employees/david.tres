@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_e")
 employee_name = "David"
-species = "owl"
+species = "bear"
 color = Color(1.0000, 0.8392, 0.6471, 1)
 hire_week = 1
 leave_week = 0

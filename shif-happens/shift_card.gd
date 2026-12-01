@@ -10,8 +10,8 @@ extends Node2D
 ##  - placed card: a copy spawned from a tray card, lives on the schedule.
 
 const ANIMAL_DIR := "res://assets/animals/"
-const PORTRAIT_H := 18.0
-const NAME_TOP := 22.0
+const PORTRAIT_H := 24.0
+const NAME_TOP := 28.0
 
 @export var employee_name := "Name":
 	set(v):
@@ -25,7 +25,7 @@ const NAME_TOP := 22.0
 	set(v):
 		color = v
 		_apply()
-@export var card_size := Vector2(18, 76):
+@export var card_size := Vector2(24, 100):
 	set(v):
 		card_size = v
 		_apply()
@@ -64,7 +64,8 @@ func _apply() -> void:
 	var path := ANIMAL_DIR + species + ".png"
 	if ResourceLoader.exists(path):
 		sprite.texture = load(path)
-	sprite.position = Vector2(floorf((card_size.x - 16.0) * 0.5), 2)
+	var sprite_w := float(sprite.texture.get_width()) if sprite.texture != null else 17.0
+	sprite.position = Vector2(floorf((card_size.x - sprite_w) * 0.5), 2)
 
 	# Name is written vertically so it fits however narrow the lane is.
 	var reserved := 17.0 if is_tray else 3.0
