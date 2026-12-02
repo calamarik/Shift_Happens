@@ -632,11 +632,14 @@ func _evolve(entries: Array[PlanEntry], current: Dictionary) -> Dictionary:
 func _count(shifts: Array, roster: Array, rules: Array[Rule]) -> int:
 	var ctx := ScheduleContext.new(shifts, roster, shifts_per_week)
 	ctx.contracts = contracts
-	ctx.closed_days = ScheduleContext.closed_mask(rules)
+	ctx.apply_closures(rules)
 	var out: Array[String] = []
 	for r in rules:
 		r.check(ctx, out)
 	var n := out.size()
+	for sh in shifts:                    # a shift can't sit on a closed hour (the game refuses the card there)
+		if ctx.is_closed_at(sh["day"], sh["row"]) or ctx.is_closed_at(sh["day"], sh["row"] + 1):
+			n += 1
 	for d in 7:                          # no more people at once than the lanes of a day column
 		for p in 4:
 			if ctx.present[d][p].size() > MAX_LANES:
@@ -656,9 +659,24 @@ func _free(shifts: Array, skip: int, who: String, day: int, row: int) -> bool:
 	return true
 
 
+## Where a shift can be placed under these rules: (day, first row) with the shop open during both hour blocks.
+func _open_shifts(rules: Array[Rule]) -> Array:
+	var ctx := ScheduleContext.new([], [], shifts_per_week)
+	ctx.apply_closures(rules)
+	var out: Array = []
+	for d in 7:
+		for rw in 3:
+			if not ctx.is_closed_at(d, rw) and not ctx.is_closed_at(d, rw + 1):
+				out.append(Vector2i(d, rw))
+	return out
+
+
 ## Local search: starts from the kept schedule and moves shifts around until no rule is broken.
 ## Returns the schedule, or [] if it didn't find one.
 func _solve(roster: Array, rules: Array[Rule], start: Array, max_steps: int = SOLVER_STEPS) -> Array:
+	var open := _open_shifts(rules)      # (day, row) places where a shift fits: shop open during both hour blocks
+	if open.is_empty():
+		return []
 	var s: Array = start.duplicate(true)
 	for name in roster:             # exactly the contract's number of shifts each
 		var mine: Array = []
@@ -670,8 +688,9 @@ func _solve(roster: Array, rules: Array[Rule], start: Array, max_steps: int = SO
 			var idx: int = mine.pop_back()
 			s.remove_at(idx)
 		while mine.size() < wanted:
-			var d := rng.randi_range(0, 6)
-			var rw := rng.randi_range(0, 2)
+			var spot: Vector2i = open[rng.randi_range(0, open.size() - 1)]
+			var d := spot.x
+			var rw := spot.y
 			if _free(s, -1, name, d, rw):
 				s.append({"name": name, "day": d, "row": rw})
 				mine.append(s.size() - 1)
@@ -681,8 +700,9 @@ func _solve(roster: Array, rules: Array[Rule], start: Array, max_steps: int = SO
 		steps += 1
 		var i := rng.randi_range(0, s.size() - 1)
 		var old: Dictionary = s[i]
-		var d2 := rng.randi_range(0, 6)
-		var r2 := rng.randi_range(0, 2)
+		var spot2: Vector2i = open[rng.randi_range(0, open.size() - 1)]
+		var d2 := spot2.x
+		var r2 := spot2.y
 		if not _free(s, i, old["name"], d2, r2):
 			continue
 		s[i] = {"name": old["name"], "day": d2, "row": r2}
@@ -811,7 +831,7 @@ func _reactive_candidates(roster: Array, kept: Array, entries: Array[PlanEntry],
 	var out: Array = []
 	var rules_now := _rules_with(entries, current, {})
 	var ctx := ScheduleContext.new(kept, roster, shifts_per_week)
-	ctx.closed_days = ScheduleContext.closed_mask(rules_now)
+	ctx.apply_closures(rules_now)
 
 	# nobody in the shop: customers ask to open then (optional, with a bonus)
 	var empty: Array[Vector2i] = []
